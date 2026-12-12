@@ -6,137 +6,195 @@
   <title>معجم المصطلحات الفقهية فارسي عربي كيمياي سعادت و إحياء علوم الدين</title>
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <style>
-    :root {
-      --bg: #f6f4ef;
-      --card: #ffffff;
-      --ink: #1e2421;
-      --muted: #5b6660;
-      --accent: #1f5c4a;
-      --accent-soft: #e6f0ec;
-      --border: #dfd9ce;
-    }
-    * { box-sizing: border-box; }
     body {
       margin: 0;
       font-family: "Segoe UI", Tahoma, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--ink);
+      background: #f6f4ef;
+      color: #1e2421;
       line-height: 1.7;
     }
     header {
-      background: var(--accent);
+      background: #1f5c4a;
       color: #fff;
-      padding: 28px 20px;
+      padding: 24px 16px;
       text-align: center;
     }
     header h1 {
       margin: 0;
-      font-size: 1.5rem;
-      font-weight: 700;
+      font-size: 1.4rem;
     }
-    .container {
+    .wrap {
       max-width: 1050px;
-      margin: 24px auto;
-      padding: 0 16px 48px;
+      margin: 20px auto;
+      padding: 0 16px 40px;
     }
-    .toolbar {
+    .controls {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
-      align-items: center;
-      justify-content: space-between;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px 16px;
-      margin-bottom: 20px;
+      gap: 10px;
+      background: #fff;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid #dfd9ce;
+      margin-bottom: 18px;
     }
-    .toolbar input, .toolbar select, .toolbar button {
-      padding: 9px 13px;
+    .controls input, .controls select, .controls button {
+      padding: 8px 12px;
       border-radius: 8px;
-      border: 1px solid var(--border);
-      font-size: 0.95rem;
+      border: 1px solid #cfc8ba;
       font-family: inherit;
+      font-size: 0.95rem;
     }
-    .toolbar input {
-      flex: 1;
-      min-width: 220px;
-    }
-    .toolbar button {
-      background: var(--accent);
+    .controls input { flex: 1; min-width: 200px; }
+    .controls button {
+      background: #1f5c4a;
       color: #fff;
       border: none;
       cursor: pointer;
     }
-    .toolbar button.secondary {
-      background: var(--accent-soft);
-      color: var(--accent);
-      border: 1px solid var(--accent);
-    }
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 12px;
-      margin-bottom: 20px;
-    }
-    .stat-box {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 14px;
-      text-align: center;
-    }
-    .stat-box .num {
-      font-size: 1.35rem;
-      font-weight: 700;
-      color: var(--accent);
-    }
-    .flashcard-wrap {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 24px;
-      margin-bottom: 24px;
-      text-align: center;
-    }
-    .flashcard {
-      background: var(--accent-soft);
-      border: 1px solid #c5ddd3;
+    .card-box {
+      background: #fff;
+      border: 1px solid #dfd9ce;
       border-radius: 12px;
-      padding: 26px 20px;
-      margin: 14px 0;
+      padding: 20px;
+      margin-bottom: 20px;
+      text-align: center;
+      display: none;
+    }
+    .flash {
+      background: #e6f0ec;
+      border: 1px solid #bdd8cd;
+      border-radius: 10px;
+      padding: 22px;
+      margin: 12px 0;
       cursor: pointer;
-      min-height: 150px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
     }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 14px;
     }
-    .entry-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px;
+    .item {
+      background: #fff;
+      border: 1px solid #dfd9ce;
+      border-radius: 10px;
+      padding: 14px;
     }
-    .badge {
+    .tag {
       display: inline-block;
-      background: var(--accent-soft);
-      color: var(--accent);
-      padding: 2px 10px;
+      background: #e6f0ec;
+      color: #1f5c4a;
+      padding: 2px 9px;
       border-radius: 999px;
-      font-size: 0.82rem;
-      margin-bottom: 8px;
-      font-weight: 600;
-    }
-    .term-fa {
-      font-size: 1.15rem;
+      font-size: 0.8rem;
       font-weight: 700;
-      color: var(--accent);
-      direction: rtl;
+      margin-bottom: 6px;
     }
-    .term-ar
+    .fa { font-size: 1.1rem; font-weight: 700; color: #1f5c4a; }
+    .ar { font-size: 1rem; font-weight: 600; margin: 4px 0 8px; }
+    .seal {
+      margin-top: 24px;
+      background: #fff;
+      border-right: 4px solid #1f5c4a;
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-weight: 700;
+      color: #1f5c4a;
+      display: none;
+    }
+    #msg { text-align: center; padding: 18px; color: #555; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>معجم المصطلحات الفقهية فارسي عربي كيمياي سعادت و إحياء علوم الدين</h1>
+  </header>
+
+  <div class="wrap">
+    <div class="controls">
+      <input id="q" type="text" placeholder="ابحث بالمصطلح الفارسي أو العربي أو الكود أو الشرح..." />
+      <select id="cat"><option value="">كل التصنيفات</option></select>
+      <button id="reset" type="button">إعادة ضبط</button>
+    </div>
+
+    <div id="fcBox" class="card-box">
+      <div id="fcCard" class="flash">
+        <div id="fcFront"></div>
+        <div id="fcBack" style="display:none; margin-top:10px;"></div>
+      </div>
+      <button id="prev" type="button">السابقة</button>
+      <button id="flip" type="button">قلب البطاقة</button>
+      <button id="next" type="button">التالية</button>
+      <div id="fcInfo" style="margin-top:8px; color:#666; font-size:0.9rem;"></div>
+    </div>
+
+    <div id="msg">جارٍ تحميل البيانات من data.xlsx...</div>
+    <div id="grid" class="grid"></div>
+    <div id="seal" class="seal">KS-200 — مراجعة سهير</div>
+  </div>
+
+  <script>
+    var entries = [];
+    var shown = [];
+    var idx = 0;
+    var flipped = false;
+
+    function normCat(v) {
+      var s = String(v || "").trim();
+      if (!s) return "بُعد التزكية الباطنية";
+      if (s.indexOf("تزكوي") !== -1 || s.indexOf("التزكية") !== -1) {
+        return "بُعد التزكية الباطنية";
+      }
+      return s;
+    }
+
+    function pick(row, list) {
+      for (var i = 0; i < list.length; i++) {
+        var k = list[i];
+        if (row[k] !== undefined && row[k] !== null && String(row[k]).trim() !== "") {
+          return String(row[k]).trim();
+        }
+      }
+      return "";
+    }
+
+    function showErr(text) {
+      document.getElementById("msg").innerHTML = "تعذر تحميل data.xlsx: <strong>" + text + "</strong>";
+    }
+
+    function renderFC() {
+      var box = document.getElementById("fcBox");
+      if (!shown.length) {
+        box.style.display = "none";
+        return;
+      }
+      box.style.display = "block";
+      if (idx >= shown.length) idx = 0;
+      if (idx < 0) idx = shown.length - 1;
+      var item = shown[idx];
+      document.getElementById("fcFront").innerHTML =
+        '<div class="tag">' + (item.code || "") + (item.cat ? " — " + item.cat : "") + '</div>' +
+        '<div class="fa">' + (item.fa || item.ar || "") + '</div>';
+      document.getElementById("fcBack").innerHTML =
+        '<div class="ar">' + (item.ar || "") + '</div><div>' + (item.desc || "") + '</div>';
+      document.getElementById("fcBack").style.display = flipped ? "block" : "none";
+      var last = (item.code && item.code.toUpperCase().indexOf("KS-200") !== -1) || (idx === shown.length - 1);
+      document.getElementById("fcInfo").textContent = (idx + 1) + " / " + shown.length + (last ? " — مراجعة سهير" : "");
+    }
+
+    function renderGrid() {
+      var grid = document.getElementById("grid");
+      var msg = document.getElementById("msg");
+      var seal = document.getElementById("seal");
+      if (!shown.length) {
+        grid.innerHTML = "";
+        msg.textContent = "لا توجد نتائج مطابقة.";
+        seal.style.display = "none";
+        return;
+      }
+      msg.textContent = "";
+      var html = "";
+      for (var i = 0; i < shown.length; i++) {
+        var it = shown[i];
+        html += '<div class="item">' +
+          (it.code ? '<span class="
