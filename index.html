@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>معجم المصطلحات الفقهية فارسي عربي كيمياي سعادت و إحياء علوم الدين</title>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --card: #ffffff;
+      --ink: #1e2421;
+      --muted: #5b6660;
+      --accent: #1f5c4a;
+      --accent-soft: #e6f0ec;
+      --border: #dfd9ce;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.7;
+    }
+    header {
+      background: var(--accent);
+      color: #fff;
+      padding: 28px 20px;
+      text-align: center;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+    .container {
+      max-width: 1050px;
+      margin: 24px auto;
+      padding: 0 16px 48px;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 20px;
+    }
+    .toolbar input, .toolbar select, .toolbar button {
+      padding: 9px 13px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 0.95rem;
+      font-family: inherit;
+    }
+    .toolbar input {
+      flex: 1;
+      min-width: 220px;
+    }
+    .toolbar button {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      cursor: pointer;
+    }
+    .toolbar button.secondary {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent);
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .stat-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      text-align: center;
+    }
+    .stat-box .num {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .flashcard-wrap {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      margin-bottom: 24px;
+      text-align: center;
+    }
+    .flashcard {
+      background: var(--accent-soft);
+      border: 1px solid #c5ddd3;
+      border-radius: 12px;
+      padding: 26px 20px;
+      margin: 14px 0;
+      cursor: pointer;
+      min-height: 150px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 16px;
+    }
+    .entry-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+    .term-fa {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--accent);
+      direction: rtl;
+    }
+    .term-ar {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin: 4px 0 10px;
+    }
+    .seal {
+      margin-top: 28px;
+      background: var(--card);
+      border-right: 5px solid var(--accent);
+      border-radius: 10px;
+      padding: 14px 18px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .status {
+      text-align: center;
+      padding: 20px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>معجم المصطلحات الفقهية فارسي عربي كيمياي سعادت و إحياء علوم الدين</h1>
+  </header>
+
+  <div class="container">
+    <div class="toolbar">
+      <input type="text" id="searchInput" placeholder="ابحث بالمصطلح الفارسي أو العربي أو الكود أو الشرح..." />
+      <select id="categoryFilter">
+        <option value="">كل التصنيفات</option>
+      </select>
+      <button class="secondary" id="resetBtn">إعادة ضبط</button>
+    </div>
+
+    <div class="stats" id="statsArea"></div>
+
+    <div class="flashcard-wrap" id="flashcardSection" style="display:none;">
+      <div class="flashcard" id="flashcard" title="اضغط لقلب البطاقة">
+        <div id="fcFront"></div>
+        <div id="fcBack" style="display:none; margin-top:10px;"></div>
+      </div>
+      <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+        <button class="secondary" id="prevCardBtn">السابقة</button>
+        <button id="flipCardBtn">قلب البطاقة</button>
+        <button class="secondary" id="nextCardBtn">التالية</button>
+      </div>
+      <div id="fcCounter" style="margin-top:10px; color:var(--muted); font-size:0.9rem;"></div>
+    </div>
+
+    <div id="statusMsg" class="status">جارٍ تحميل البيانات من data.xlsx...</div>
+    <div class="grid" id="entriesGrid"></div>
+
+    <div class="seal" id="endSeal" style="display:none;">KS-200 — مراجعة سهير</div>
+  </div>
+
+  <script>
+    let allEntries = [];
+    let filteredEntries = [];
+    let fcIndex = 0;
+    let fcFlipped = false;
+
+    function normalizeDimension(val) {
+      if (!val) return "";
+      const s = String(val).trim();
+      if (s.includes("تزكوي") || s.includes("التزكية")) {
+        return "بُعد التزكية الباطنية";
+      }
+      return s;
+    }
+
+    function pickField(row, keys) {
+      for (const k of keys) {
+        if (row[k] !== undefined && row[k] !== null && String(row[k]).trim() !== "") {
+          return String(row[k]).trim();
+        }
+      }
+      return "";
+    }
+
+    async function loadWorkbook() {
+      try {
+        const res = await fetch("data.xlsx?v=" + Date.now());
+        if (!res.ok) throw new Error("تعذر العثور على data.xlsx");
+        const buf = await res.arrayBuffer();
+        const wb = XLSX.read(buf, { type: "array" });
+
+        const rows = [];
+        for (const sheetName of wb.SheetNames) {
+          const sheet = wb.Sheets[sheetName];
+          const json = XLSX.utils.sheet_to_json(sheet, { defval: "" });
+          for (const r of json) {
+            const code = pickField(r, ["الكود", "كود", "Code", "ID", "id", "الرقم"]);
+            const fa = pickField(r, ["المصطلح الفارسي",
